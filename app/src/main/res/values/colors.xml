@@ -1,5 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- PrepNova Dark Navy Theme Palette -->
+    <color name="bg_dark">#0B0F19</color>
+    <color name="bg_card">#161F32</color>
+    <color name="bg_card_lighter">#1E293B</color>
+    <color name="bg_input">#111827</color>
+    <color name="border_dark">#2A364F</color>
+    <color name="border_light">#374151</color>
+
+    <!-- Primary & Accent Colors -->
+    <color name="primary_blue">#3B82F6</color>
+    <color name="primary_indigo">#4F46E5</color>
+    <color name="accent_purple">#8B5CF6</color>
+    <color name="accent_green">#10B981</color>
+    <color name="accent_yellow">#EAB308</color>
+    <color name="accent_red">#EF4444</color>
+
+    <!-- Text Colors -->
+    <color name="text_white">#FFFFFF</color>
+    <color name="text_muted">#94A3B8</color>
+    <color name="text_subtle">#64748B</color>
+
+    <!-- Standard Colors -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
 </resources>
