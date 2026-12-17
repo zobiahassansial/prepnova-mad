@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "987194840947",
+    "project_id": "prepnova-b1ea3",
+    "storage_bucket": "prepnova-b1ea3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:987194840947:android:633fff11eee3d147411706",
+        "android_client_info": {
+          "package_name": "com.example.prepnova_mad"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "987194840947-si3lufuf1k8l13jl45h7gjkvmh3i7ofs.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAf94nPZrmjOO9ULTmktzppzpWjSVSdtlo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "987194840947-aurcvrs45t1ia1lusjibhreh7rj626np.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
