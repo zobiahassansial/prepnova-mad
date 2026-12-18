@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/bg_dark">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Wave Background Graphic Header -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/bg_wave"
+            android:contentDescription="Wave Background"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Online Profile Avatar via Glide -->
+        <ImageView
+            android:id="@+id/imgGlideAvatar"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="8dp"
+            android:contentDescription="User Avatar"
+            android:src="@drawable/ic_brain" />
+
+        <TextView
+            android:id="@+id/tvFragHomeWelcome"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="Welcome back, Student! ✨"
+            android:textColor="@color/text_white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Modules Quick Access -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="PrepNova Modules"
+                android:textColor="@color/text_white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp" />
+
+            <Button
+                android:id="@+id/btnFragResume"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/bg_button_secondary"
+                android:text="Resume Builder"
+                android:textAllCaps="false"
+                android:textColor="@color/text_white"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnFragPlanner"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/bg_button_secondary"
+                android:text="Study Planner"
+                android:textAllCaps="false"
+                android:textColor="@color/text_white"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnFragFlashcards"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/bg_button_secondary"
+                android:text="Flashcards"
+                android:textAllCaps="false"
+                android:textColor="@color/text_white"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnFragInterview"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/bg_button_secondary"
+                android:text="Interview Prep"
+                android:textAllCaps="false"
+                android:textColor="@color/text_white"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnFragSummarizer"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/bg_button_secondary"
+                android:text="Note Summarizer"
+                android:textAllCaps="false"
+                android:textColor="@color/text_white"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnFragScanner"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_button_secondary"
+                android:text="Doc Scanner"
+                android:textAllCaps="false"
+                android:textColor="@color/text_white"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

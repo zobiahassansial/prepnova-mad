@@ -1,105 +1,72 @@
 package com.example.prepnova_mad;
 
-import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Button;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 public class StudentDashboardActivity extends AppCompatActivity {
 
-    private ImageView btnNavSettings;
-    private Button btnContinueStudyPlan;
-    private Button btnNavResume, btnNavPlanner, btnNavFlashcards, btnNavInterview, btnNavSummarizer, btnNavScanner;
-    private Button btnNavAdmin, btnNavLogout;
-    private LinearLayout cardResumes;
+    private BottomNavigationView bottomNav;
+    private FirebaseAuth mAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_student_dashboard);
 
-        // Bind UI Elements
-        btnNavSettings = findViewById(R.id.btnNavSettings);
-        btnContinueStudyPlan = findViewById(R.id.btnContinueStudyPlan);
-        btnNavResume = findViewById(R.id.btnNavResume);
-        btnNavPlanner = findViewById(R.id.btnNavPlanner);
-        btnNavFlashcards = findViewById(R.id.btnNavFlashcards);
-        btnNavInterview = findViewById(R.id.btnNavInterview);
-        btnNavSummarizer = findViewById(R.id.btnNavSummarizer);
-        btnNavScanner = findViewById(R.id.btnNavScanner);
-        btnNavAdmin = findViewById(R.id.btnNavAdmin);
-        btnNavLogout = findViewById(R.id.btnNavLogout);
-        cardResumes = findViewById(R.id.cardResumes);
+        mAuth = FirebaseAuth.getInstance();
+        FirebaseUser currentUser = mAuth.getCurrentUser();
 
-        // Top Settings Button
-        btnNavSettings.setOnClickListener(v -> {
-            Intent intent = new Intent(StudentDashboardActivity.this, SettingsActivity.class);
-            startActivity(intent);
-        });
+        bottomNav = findViewById(R.id.bottomNav);
 
-        // Banner Continue Study Plan Button
-        btnContinueStudyPlan.setOnClickListener(v -> {
-            Intent intent = new Intent(StudentDashboardActivity.this, StudyPlannerActivity.class);
-            startActivity(intent);
-        });
-
-        // Module 1: Resume Builder
-        btnNavResume.setOnClickListener(v -> {
-            Intent intent = new Intent(StudentDashboardActivity.this, ResumeBuilderActivity.class);
-            startActivity(intent);
-        });
-
-        if (cardResumes != null) {
-            cardResumes.setOnClickListener(v -> {
-                Intent intent = new Intent(StudentDashboardActivity.this, ResumeBuilderActivity.class);
-                startActivity(intent);
-            });
+        // Load default fragment (HomeFragment)
+        if (savedInstanceState == null) {
+            loadFragment(new HomeFragment());
         }
 
-        // Module 2: Study Planner
-        btnNavPlanner.setOnClickListener(v -> {
-            Intent intent = new Intent(StudentDashboardActivity.this, StudyPlannerActivity.class);
-            startActivity(intent);
+        // Lab 6: BottomNavigationView with FragmentManager
+        bottomNav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_home) {
+                loadFragment(new HomeFragment());
+                return true;
+            } else if (id == R.id.nav_planner) {
+                loadFragment(new PlannerFragment());
+                return true;
+            } else if (id == R.id.nav_settings) {
+                loadFragment(new SettingsFragment());
+                return true;
+            }
+            return false;
         });
+    }
 
-        // Module 3: Flashcards
-        btnNavFlashcards.setOnClickListener(v -> {
-            Intent intent = new Intent(StudentDashboardActivity.this, FlashcardsActivity.class);
-            startActivity(intent);
-        });
+    private void loadFragment(Fragment fragment) {
+        FragmentManager fm = getSupportFragmentManager();
+        FragmentTransaction ft = fm.beginTransaction();
+        ft.replace(R.id.fragmentContainer, fragment);
+        ft.commit();
+    }
 
-        // Module 4: Interview Prep
-        btnNavInterview.setOnClickListener(v -> {
-            Intent intent = new Intent(StudentDashboardActivity.this, InterviewPrepActivity.class);
-            startActivity(intent);
-        });
+    // Lab 15: Activity Lifecycle Callbacks
+    @Override
+    protected void onResume() {
+        super.onResume();
+    }
 
-        // Module 5: Note Summarizer
-        btnNavSummarizer.setOnClickListener(v -> {
-            Intent intent = new Intent(StudentDashboardActivity.this, NoteSummarizerActivity.class);
-            startActivity(intent);
-        });
+    @Override
+    protected void onPause() {
+        super.onPause();
+    }
 
-        // Module 6: Document Scanner
-        btnNavScanner.setOnClickListener(v -> {
-            Intent intent = new Intent(StudentDashboardActivity.this, DocScannerActivity.class);
-            startActivity(intent);
-        });
-
-        // Temporary Admin Access for UI Testing
-        btnNavAdmin.setOnClickListener(v -> {
-            Intent intent = new Intent(StudentDashboardActivity.this, AdminDashboardActivity.class);
-            startActivity(intent);
-        });
-
-        // Logout Button -> Return to Login Screen
-        btnNavLogout.setOnClickListener(v -> {
-            Intent intent = new Intent(StudentDashboardActivity.this, MainActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(intent);
-            finish();
-        });
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
     }
 }

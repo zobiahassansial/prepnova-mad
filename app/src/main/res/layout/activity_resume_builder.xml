@@ -63,7 +63,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="✨ AI Resume Generator"
+                android:text="Resume Format &amp; Tone"
                 android:textColor="@color/text_white"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -71,7 +71,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Enter any info and AI will generate a full professional resume."
+                android:text="Select your preferred tone and layout options."
                 android:textColor="@color/text_muted"
                 android:textSize="12sp"
                 android:layout_marginTop="2dp"
@@ -124,7 +124,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="44dp"
                 android:background="@drawable/bg_button_primary"
-                android:text="✨ Generate Resume with AI"
+                android:text="Update Resume Preview"
                 android:textAllCaps="false"
                 android:textColor="@color/text_white"
                 android:textSize="14sp"
@@ -212,7 +212,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="44dp"
                 android:background="@drawable/bg_input"
-                android:hint="Zobia Hassan"
+                android:hint="Full Name"
                 android:textColorHint="@color/text_subtle"
                 android:textColor="@color/text_white"
                 android:paddingStart="12dp"
@@ -233,7 +233,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="44dp"
                 android:background="@drawable/bg_input"
-                android:hint="zobiahassansial@gmail.com"
+                android:hint="student@university.edu"
                 android:textColorHint="@color/text_subtle"
                 android:textColor="@color/text_white"
                 android:paddingStart="12dp"
@@ -286,7 +286,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:text="Zobia Hassan"
+                android:text="Full Name"
                 android:textColor="#1E293B"
                 android:textSize="22sp"
                 android:textStyle="bold" />
@@ -296,7 +296,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:text="zobiahassansial@gmail.com • +92 300 1234567"
+                android:text="student@university.edu • Phone Number"
                 android:textColor="#64748B"
                 android:textSize="12sp"
                 android:layout_marginTop="2dp" />

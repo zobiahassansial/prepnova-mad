@@ -82,7 +82,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:background="@drawable/bg_input"
-                android:hint="zobiahassansial@gmail.com"
+                android:hint="student@university.edu"
                 android:textColorHint="@color/text_subtle"
                 android:textColor="@color/text_white"
                 android:inputType="textEmailAddress"
@@ -127,18 +127,6 @@
                 android:textColor="@color/text_white"
                 android:textSize="15sp"
                 android:textStyle="bold" />
-
-            <!-- Google Sign In Button -->
-            <Button
-                android:id="@+id/btnGoogleLogin"
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:background="@drawable/bg_button_secondary"
-                android:text="Sign in with Google"
-                android:textAllCaps="false"
-                android:textColor="@color/text_white"
-                android:textSize="14sp"
-                android:layout_marginTop="12dp" />
 
         </LinearLayout>
 

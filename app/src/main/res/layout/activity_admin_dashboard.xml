@@ -310,7 +310,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Raheel"
+                            android:text="Student User 1"
                             android:textColor="@color/text_white"
                             android:textSize="15sp"
                             android:textStyle="bold" />
@@ -318,7 +318,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="rumarsidhu@gmail.com"
+                            android:text="student1@university.edu"
                             android:textColor="@color/text_muted"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -394,7 +394,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Zobia"
+                            android:text="Student User 2"
                             android:textColor="@color/text_white"
                             android:textSize="15sp"
                             android:textStyle="bold" />
@@ -402,7 +402,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="zobiahassansial@gmail.com"
+                            android:text="student2@university.edu"
                             android:textColor="@color/text_muted"
                             android:textSize="12sp" />
                     </LinearLayout>

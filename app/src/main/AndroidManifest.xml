@@ -13,23 +13,29 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.PREPNOVAMAD">
 
-        <!-- Launcher Activity (Login) -->
+        <!-- Animated Splash Screen (Lab 5 Launcher Activity) -->
         <activity
-            android:name=".MainActivity"
+            android:name=".SplashActivity"
             android:exported="true"
-            android:theme="@style/Theme.PREPNOVAMAD"
-            android:windowSoftInputMode="adjustResize">
+            android:theme="@style/Theme.PREPNOVAMAD">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- PrepNova App Activities -->
+        <!-- Login Activity -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Application Activities -->
         <activity android:name=".RegisterActivity" />
         <activity android:name=".StudentDashboardActivity" />
         <activity android:name=".ResumeBuilderActivity" />
         <activity android:name=".StudyPlannerActivity" />
+        <activity android:name=".TaskDetailActivity" />
         <activity android:name=".FlashcardsActivity" />
         <activity android:name=".InterviewPrepActivity" />
         <activity android:name=".NoteSummarizerActivity" />

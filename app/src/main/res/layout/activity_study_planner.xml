@@ -12,30 +12,63 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Top Header & Actions -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Study Planner"
-            android:textColor="@color/text_white"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+        <!-- Wave Background Graphic Header -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/bg_wave"
+            android:contentDescription="Wave Header" />
 
-        <TextView
-            android:layout_width="wrap_content"
+        <!-- Top Header & Actions -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Drag and drop tasks to organize your schedule."
-            android:textColor="@color/text_muted"
-            android:textSize="13sp"
-            android:layout_marginTop="2dp"
-            android:layout_marginBottom="16dp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Study Planner"
+                    android:textColor="@color/text_white"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Manage your tasks and schedule with AI."
+                    android:textColor="@color/text_muted"
+                    android:textSize="13sp"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnAddTask"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_button_primary"
+                android:text="+ Add Task"
+                android:textAllCaps="false"
+                android:textColor="@color/text_white"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <!-- Action Buttons Row -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:layout_marginBottom="16dp">
+            android:layout_marginBottom="14dp">
 
             <Button
                 android:id="@+id/btnCalendarView"
@@ -67,85 +100,27 @@
                 android:layout_height="40dp"
                 android:layout_weight="1"
                 android:background="@drawable/bg_button_primary"
-                android:text="✨ AI Generate"
+                android:text="✨ AI Schedule"
                 android:textAllCaps="false"
                 android:textColor="@color/text_white"
                 android:textSize="12sp" />
         </LinearLayout>
 
-        <!-- Scheduled Tasks Section -->
-        <LinearLayout
+        <!-- Search & Filter Bar -->
+        <EditText
+            android:id="@+id/etSearchTask"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/bg_card"
-            android:padding="16dp"
-            android:layout_marginBottom="16dp">
+            android:layout_height="44dp"
+            android:background="@drawable/bg_input"
+            android:hint="Search tasks by title or subject..."
+            android:textColorHint="@color/text_subtle"
+            android:textColor="@color/text_white"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:textSize="13sp"
+            android:layout_marginBottom="14dp" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Scheduled Tasks"
-                android:textColor="@color/text_white"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:layout_marginBottom="12dp" />
-
-            <!-- Date Selector Tabs -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="14dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Mon, Jun 22"
-                    android:textColor="@color/text_muted"
-                    android:textSize="13sp"
-                    android:paddingHorizontal="12dp"
-                    android:paddingVertical="6dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Fri, Aug 14 (Today)"
-                    android:textColor="@color/text_white"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    android:background="@drawable/bg_button_primary"
-                    android:paddingHorizontal="12dp"
-                    android:paddingVertical="6dp"
-                    android:layout_marginStart="8dp" />
-            </LinearLayout>
-
-            <!-- Drop Target Box -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="140dp"
-                android:background="@drawable/bg_dashed_border"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:src="@drawable/ic_planner"
-                    android:contentDescription="Planner" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Drag tasks here to schedule them"
-                    android:textColor="@color/text_muted"
-                    android:textSize="13sp"
-                    android:layout_marginTop="8dp" />
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <!-- Unscheduled Tasks Section -->
+        <!-- Tasks Card Section -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -157,27 +132,29 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Unscheduled Tasks"
+                android:text="Tasks List (Real-Time Firestore)"
                 android:textColor="@color/text_white"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 android:layout_marginBottom="12dp" />
 
-            <!-- Unscheduled Drop Target Box -->
-            <LinearLayout
+            <!-- Empty List Message -->
+            <TextView
+                android:id="@+id/tvEmptyTasks"
                 android:layout_width="match_parent"
-                android:layout_height="140dp"
-                android:background="@drawable/bg_dashed_border"
+                android:layout_height="80dp"
                 android:gravity="center"
-                android:orientation="vertical">
+                android:text="No study tasks scheduled yet.\nTap '+ Add Task' above to create one!"
+                android:textColor="@color/text_subtle"
+                android:textSize="13sp"
+                android:visibility="gone" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Drag tasks here to unschedule"
-                    android:textColor="@color/text_muted"
-                    android:textSize="13sp" />
-            </LinearLayout>
+            <!-- Tasks RecyclerView -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvStudyTasks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" />
 
         </LinearLayout>
 
