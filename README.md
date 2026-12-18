@@ -1,34 +1,96 @@
-# PrepNova — University Mobile Application Development (MAD) Semester Project
+# PrepNova — Academic Learning & Student Productivity Workspace
 
-PrepNova is a university academic learning workspace designed and implemented for the **CS02310 Mobile Application Development** semester project. Built entirely with **Java** and **native Android XML layouts**, the application strictly follows semester lab requirements (Lab 1 through Lab 12).
-
----
-
-## Lab 1 to Lab 12 Coverage Audit
-
-| Lab Number | Requirement / Concept | Implemented Component / File Name | Status |
-| :--- | :--- | :--- | :---: |
-| **Lab 1 & 2** | Basic Java OOP, Constructors, Getters/Setters, Collections (`ArrayList`, `HashMap`), Exception Handling | `StudyTask.java`, `TaskAdapter.java` | **EXISTING & VERIFIED** |
-| **Lab 3** | XML Layouts (`LinearLayout`, `ScrollView`), `TextView`, `EditText`, `Button`, `findViewById`, Click Listeners, `Toast` | `activity_login.xml`, `activity_register.xml`, `MainActivity.java` | **EXISTING & VERIFIED** |
-| **Lab 4** | `ImageView`, Local Images, Online Image Loading using **Glide**, `Intent` Navigation, Lifecycle Callbacks, Wave Background | `HomeFragment.java`, `bg_wave.xml` | **EXISTING & VERIFIED** |
-| **Lab 5** | Animated Splash Screen, Custom Launcher Icon, Signup/Login Validation, `Intent` Data Passing (`putExtra` / `getStringExtra`) | `SplashActivity.java`, `activity_splash.xml`, `splash_fade_in.xml` | **NEWLY IMPLEMENTED** |
-| **Lab 6** | `BottomNavigationView` with Vector Icons and at least 3 Fragments loaded using `FragmentManager` | `StudentDashboardActivity.java`, `bottom_nav_menu.xml`, `HomeFragment.java`, `PlannerFragment.java`, `SettingsFragment.java` | **NEWLY IMPLEMENTED** |
-| **Lab 7** | `RecyclerView`, `Adapter`, `ViewHolder`, `CardView`, Item Click Listeners, `ScrollView` | `item_task.xml`, `TaskAdapter.java`, `StudyPlannerActivity.java` | **EXISTING & VERIFIED** |
-| **Lab 8** | `SharedPreferences` for User Preference & `Intent` Data Passing | `SettingsActivity.java`, `StudyPlannerActivity.java` | **EXISTING & VERIFIED** |
-| **Lab 9** | Firebase Realtime Database for Student Feedback Feature | `FeedbackDialog.java`, `SettingsActivity.java` | **NEWLY IMPLEMENTED** |
-| **Lab 10** | Firestore Data Saving, Reading, and Live Updates using `addSnapshotListener()` | `StudyPlannerActivity.java`, `StudyTask.java` | **EXISTING & VERIFIED** |
-| **Lab 11** | Firebase Authentication (State Checking, Registration, Login, Logout) & Firestore User Profiles | `MainActivity.java`, `RegisterActivity.java`, `SettingsActivity.java`, `Database.java` | **EXISTING & VERIFIED** |
-| **Lab 12** | Complete Firestore CRUD (Create, Read, Update, Delete), Search/Filter, Delete Confirmation (`AlertDialog`) | `StudyPlannerActivity.java`, `TaskAdapter.java`, `item_task.xml` | **EXISTING & VERIFIED** |
+PrepNova is a comprehensive Android application designed to help university students organize their academic life, manage study schedules, build professional resumes, prepare for technical interviews, and collaborate efficiently—all in one secure mobile workspace.
 
 ---
 
-## Architecture & Modules
-- **Java & Native XML Only**: Clean, beginner-friendly architecture suitable for university vivas.
-- **Six Modules**:
-  1. Student Dashboard & Fragment Navigation
-  2. Resume Builder (Form & Preview)
-  3. Study Planner (Full CRUD + RecyclerView + Firestore Real-Time)
-  4. Flashcards (Q&A Card Flipping)
-  5. Interview Preparation (Category Questions & Guidance)
-  6. Note Summarizer & Document Scanner (Notes Storage & Image Preview)
-- **Settings & Admin Dashboard**: User preferences via `SharedPreferences`, feedback via Realtime DB, and role-verified admin management.
+## Project Overview
+
+University students often juggle multiple courses, assignments, study plans, and career preparation materials across fragmented platforms. PrepNova solves this by providing a unified, lightweight, and responsive mobile application built natively for Android. It streamlines student productivity with real-time cloud synchronization, intuitive task management, and essential academic tools.
+
+**Target Users:** University students, academic institutions, and student career advisors.
+
+---
+
+## Key Features
+
+- **Secure Authentication:** Email and password registration and login backed by Firebase Authentication with automatic session persistence and role-based redirects.
+- **Interactive Dashboard:** Fragment-based bottom navigation loading personalized student statistics, quick module access, and user profiles.
+- **Study Planner (Full CRUD):** Complete task management allowing students to create, read, update, and delete study tasks with real-time Firestore synchronization (`addSnapshotListener`), search filtering, and confirmation alerts.
+- **Resume Builder:** Form-based resume creator with tone selection, cover letter support, live document preview, and native A4 PDF export.
+- **Flashcards:** Predefined Q&A flashcards and study decks with card-flipping mechanics.
+- **Interview Preparation:** Categorized practice questions (Behavioral, Technical, Product, General) with suggested answer guidance.
+- **Note Summarizer & Document Scanner:** Note-taking storage, file text extraction, image document previews, and document management.
+- **Student Feedback:** In-app feedback rating system connected to Firebase Realtime Database.
+- **Settings & Preferences:** Profile updating, secure password management, dark mode preference persistence via `SharedPreferences`, and Firebase sign-out.
+- **Admin Dashboard:** Secure administrator role verification (`role == "admin"`), user statistics overview, and account management tools.
+
+---
+
+## Technology Stack
+
+- **Language:** Java (JDK 11+)
+- **UI & Layouts:** Native Android XML, Material Design 3 components, ConstraintLayout, RecyclerView, CardView, BottomNavigationView, FragmentManager
+- **Database & Cloud:** Firebase Authentication, Cloud Firestore (Real-time synchronization), Firebase Realtime Database
+- **Image Loading:** Glide (for online avatar and image loading)
+- **Document Processing:** Android `PdfDocument` (Native PDF Export)
+- **IDE & Tooling:** Android Studio, Gradle Build System
+
+---
+
+## Application Screens
+
+1. **Splash Screen:** Animated launching screen featuring the PrepNova branding and custom launcher icon.
+2. **Login / Register:** Secure credential entry, validation, and account creation.
+3. **Student Dashboard:** Bottom navigation shell hosting Home, Planner, and Settings fragments with direct access to all study modules.
+4. **Study Planner:** Real-time Firestore task list with search filtering, add/edit dialogs, and detail views.
+5. **Resume Builder:** Professional form inputs and live structured document preview.
+6. **Flashcards:** Interactive Q&A study cards.
+7. **Interview Prep:** Question categories and evaluation guidance.
+8. **Note Summarizer & Doc Scanner:** Text notes storage and document image preview.
+9. **Settings:** User preferences, profile edits, password change, and feedback submission.
+10. **Admin Dashboard:** Administrative user statistics and account oversight.
+
+---
+
+## Database Architecture (Firebase)
+
+PrepNova utilizes a structured Firebase backend:
+- **`users/{uid}`:** Stores student and administrator profile details, roles (`student` / `admin`), plans, and streak data.
+- **`study_tasks/{taskId}`:** Stores user-specific tasks (`taskId`, `userId`, `title`, `subject`, `description`, `date`, `status`) with real-time Firestore listeners.
+- **`resumes/{uid}`:** Stores user resume details and job targets.
+- **`flashcards/{deckId}`:** Stores flashcard deck titles and metadata.
+- **`summaries/{summaryId}`:** Stores saved student notes and summaries.
+- **`student_feedback/{feedbackId}`:** Firebase Realtime Database node storing student satisfaction ratings and feedback comments.
+
+---
+
+## Installation and Setup
+
+1. **Clone the Repository:**
+   ```bash
+   git clone https://github.com/zobiahassansial/prepnova-mad.git
+   ```
+2. **Open in Android Studio:**
+   - Open Android Studio and select **Open an Existing Project**, choosing the cloned `PREPNOVAMAD` directory.
+3. **Configure Firebase:**
+   - Ensure your valid `google-services.json` file is placed in the `app/` root directory.
+4. **Build and Run:**
+   - Sync project with Gradle files.
+   - Run the application on an Android Emulator or physical device (API 24+).
+
+---
+
+## Team Members
+
+- **Zobia Hassan** (SAP ID: [Insert SAP ID])
+- **[Team Member 2 Name]** (SAP ID: [Insert SAP ID])
+
+---
+
+## Future Enhancements
+
+- Offline-first Room Database caching for uninterrupted study planning without active internet connectivity.
+- Cloud storage integration for direct PDF and document attachments.
+- Advanced analytics dashboard tracking weekly study hours and task completion trends.
+- Integration of local or cloud-hosted AI inference models for automated study summarization and interview copilot assistance.
