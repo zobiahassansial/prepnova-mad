@@ -83,8 +83,8 @@ PrepNova utilizes a structured Firebase backend:
 
 ## Team Members
 
-- **Zobia Hassan** (SAP ID: [Insert SAP ID])
-- **[Team Member 2 Name]** (SAP ID: [Insert SAP ID])
+- **Zobia Hassan** (70146451)
+- **Muhammad Ahmed** (70149527)
 
 ---
 
